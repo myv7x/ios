@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: netfilla
+    runtime: node
+    plan: free
+    buildCommand: node --test
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PUBLIC_BACKEND_ONLY
+        value: "1"
+      - key: XTREAM_PROFILE_NAME
+        value: NetFilla
+      - key: XTREAM_OUTPUT
+        value: m3u8
+      - key: XTREAM_SERVER_URL
+        sync: false
+      - key: XTREAM_USERNAME
+        sync: false
+      - key: XTREAM_PASSWORD
+        sync: false
